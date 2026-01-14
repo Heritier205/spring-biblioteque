@@ -1,10 +1,10 @@
 package com.heritier.biblioteque.Controller;
 
-import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@Controller
+@RestController
 @RequestMapping("/")
-class LivreController {
+class LoanController {
 
 }

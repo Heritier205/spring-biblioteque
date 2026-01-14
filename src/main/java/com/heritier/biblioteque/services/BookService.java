@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Service
-class LivreService {
+public class LivreService {
     private final LivreRepository livreRepository;
 
     LivreService(LivreRepository livreRepository) {
@@ -37,9 +37,19 @@ class LivreService {
         }
         return livreRepository.save(livre);
     }
+//    Modifier la disponibillité livre
+    Livre modifierDisponibillite(Livre livre, boolean dispo){
+        livre.setDisponible(dispo);
+        return livreRepository.save(livre);
+    }
 //    Suppression d'un livre
     public void suppressionLivre(Long id){
-        livreRepository.deleteById(id);
+        Livre livre = recupererParId(id);
+        if (!livre.isDisponible()){
+            livreRepository.deleteById(id);
+        }else{
+            throw new RuntimeException("Livre en cours d'emprunt");
+        }
     }
 //    Lecture des livres
     public List<Livre> recupererTousLesLivres(){

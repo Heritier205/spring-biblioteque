@@ -52,4 +52,12 @@ public class Utilisateur {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    public List<Emprunt> getEmprunts() {
+        return emprunts;
+    }
+
+    public void setEmprunts(List<Emprunt> emprunts) {
+        this.emprunts = emprunts;
+    }
 }
