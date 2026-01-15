@@ -1,7 +1,8 @@
 package com.heritier.biblioteque.services;
 
-import com.heritier.biblioteque.entity.Livre;
-import com.heritier.biblioteque.repository.LivreRepository;
+import com.heritier.biblioteque.entity.Book;
+import com.heritier.biblioteque.repository.BookRepository;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,67 +10,60 @@ import java.util.Map;
 import java.util.Optional;
 
 @Service
-public class LivreService {
-    private final LivreRepository livreRepository;
+public class BookService {
+    private final BookRepository bookRepository;
 
-    LivreService(LivreRepository livreRepository) {
-        this.livreRepository = livreRepository;
+    BookService(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
     }
 //    Ajout d'un livre
-    public Livre ajouterlivre(Livre livre){
-        return livreRepository.save(livre);
-    }
-//    Modification complete d'un livre complet
-    public Livre modifierLivre(long id, Livre newlivre){
-        Livre livre = recupererParId(id);
-        livre.setAuteur(newlivre.getAuteur());
-        livre.setTitre(newlivre.getTitre());
-        return livreRepository.save(livre);
+    public void addBook(Book book){
+        bookRepository.save(book);
     }
 //    Modification partielle d'un livre
-    public Livre modifierLivre(long id, Map<String, Object> updates){
-        Livre livre = recupererParId(id);
-        if (updates.containsKey("titre")){
-            livre.setTitre((String) updates.get("titre"));
+    public void alterBook(long id, @NonNull Map<String, Object> updates){
+        Book book = getBookById(id);
+        if (updates.containsKey("title")){
+            book.setTitle((String) updates.get("title"));
         }
-        if (updates.containsKey("auteur")){
-            livre.setAuteur((String) updates.get("auteur"));
+        if (updates.containsKey("author")){
+            book.setAuthor((String) updates.get("author"));
         }
-        return livreRepository.save(livre);
+        bookRepository.save(book);
     }
 //    Modifier la disponibillité livre
-    Livre modifierDisponibillite(Livre livre, boolean dispo){
-        livre.setDisponible(dispo);
-        return livreRepository.save(livre);
+    void changeDisponibillity(@NonNull Book book, boolean dispo){
+        book.setAvailable(dispo);
+        bookRepository.save(book);
     }
 //    Suppression d'un livre
-    public void suppressionLivre(Long id){
-        Livre livre = recupererParId(id);
-        if (!livre.isDisponible()){
-            livreRepository.deleteById(id);
+    public void dropBook(Long id){
+        Book book = getBookById(id);
+        if (!book.isAvailable()){
+            bookRepository.deleteById(id);
         }else{
             throw new RuntimeException("Livre en cours d'emprunt");
         }
     }
 //    Lecture des livres
-    public List<Livre> recupererTousLesLivres(){
-        return livreRepository.findAll();
+    public List<Book> getAllBooks(){
+        return bookRepository.findAll();
     }
 
-    public Livre recupererParId(Long id){
-        return livreRepository.findById(id).orElseThrow(() -> new RuntimeException("Livre introuvable"));
+    public Book getBookById(Long id){
+        return bookRepository.findById(id).orElseThrow(() -> new RuntimeException("Livre introuvable"));
     }
 
-    public List<Livre> recupererParAuteur(String auteur){
-        return livreRepository.findByAuteur(auteur);
+    public List<Book> getBookByAuthor(String auteur){
+        return bookRepository.findByAuthor(auteur);
     }
 
-    public Optional<Livre> recupererParTitre(String titre){
-        return livreRepository.findByTitre(titre);
+    public Optional<Book> getBookByTitle(String titre){
+        return bookRepository.findByTitle(titre);
     }
 
-    public List<Livre> livresDisponible(){
-        return livreRepository.findByDisponibleTrue();
+    public List<Book> getAvailableBooks(){
+        return bookRepository.findByAvailableTrue();
     }
 
 

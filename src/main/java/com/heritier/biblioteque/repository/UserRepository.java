@@ -1,9 +1,9 @@
 package com.heritier.biblioteque.repository;
 
-import com.heritier.biblioteque.entity.Utilisateur;
+import com.heritier.biblioteque.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> {
-    Utilisateur findByNom(String nom);
-    Utilisateur findByEmail(String email);
+public interface UserRepository extends JpaRepository<User, Long> {
+    User findByName(String nom);
+    User findByEmail(String email);
 }

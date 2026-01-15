@@ -1,7 +1,9 @@
 package com.heritier.biblioteque.Controller;
 
-import com.heritier.biblioteque.entity.Utilisateur;
-import com.heritier.biblioteque.services.UtilisateurService;
+import com.heritier.biblioteque.entity.Loan;
+import com.heritier.biblioteque.entity.User;
+import com.heritier.biblioteque.services.LoanService;
+import com.heritier.biblioteque.services.UserService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,33 +11,47 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/user")
-public class UtilisateurController {
-    private final UtilisateurService utilisateurService;
+public class UserController {
+    private final UserService userService;
+    private final LoanService loanService;
 
-    UtilisateurController(UtilisateurService utilisateurService){
-        this.utilisateurService = utilisateurService;
-    }
-
-    @GetMapping
-    List<Utilisateur> getAllUsers(){
-        return utilisateurService.recupererTouUtilisateur();
-    }
-
-    @GetMapping("/{id}")
-    Utilisateur getUser(@PathVariable long id){
-        return utilisateurService.recupererUtilisateurParId(id);
+    UserController(UserService userService, LoanService loanService){
+        this.userService = userService;
+        this.loanService = loanService;
     }
 
     @PostMapping
-    void createUser(@RequestBody Utilisateur user){
-        utilisateurService.ajouterUtilisateur(user);
+    void createUser(@RequestBody User user){
+        userService.addUser(user);
+    }
+
+    @GetMapping
+    List<User> getAllUsers(){
+        return userService.getAllUser();
+    }
+
+    @GetMapping("/{id}")
+    User getUser(@PathVariable long id){
+        return userService.getUserByID(id);
+    }
+
+    @DeleteMapping("/{id}")
+    void dropUser(@PathVariable long id){
+        userService.dropUser(id);
+    }
+
+    @GetMapping("/{id}/loans")
+    List<Loan> getUserLoans(@PathVariable long id){
+        return loanService.getUserLoans(id);
     }
 
     @PatchMapping("/{id}")
     void alterUser(
             @PathVariable long id,
             @RequestBody Map<String, Object> updates){
-        utilisateurService.modifierUtilisateur(id, updates);
+        userService.alterUser(id, updates);
     }
+
+
 
 }

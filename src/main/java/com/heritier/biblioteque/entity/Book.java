@@ -1,9 +1,7 @@
 package com.heritier.biblioteque.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -11,23 +9,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class Livre {
+public class Book {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank // vérifie que le champ de titre n'est pas null au niveau de l'API
     @Column(nullable = false, unique = true) // equivalent de 'NOT NULL et UNIQUE' au niveau de sql dans la base
-    private String titre;
+    private String title;
 
     @NotBlank
     @Size(max = 255)
     @Column(nullable = false, length = 255)
-    private String auteur;
+    private String author;
 
-    private boolean disponible = true;
+    private boolean available = true;
 
-    @OneToMany(mappedBy = "livre")
-    private List<Emprunt> emprunts = new ArrayList<>();
+    @OneToMany(mappedBy = "book")
+    @JsonIgnore
+    private List<Loan> loans = new ArrayList<>();
 
 
 
@@ -36,27 +36,35 @@ public class Livre {
         return id;
     }
 
-    public String getTitre() {
-        return titre;
+    public String getTitle() {
+        return title;
     }
 
-    public void setTitre(String titre) {
-        this.titre = titre;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
-    public String getAuteur() {
-        return auteur;
+    public String getAuthor() {
+        return author;
     }
 
-    public void setAuteur(String auteur) {
-        this.auteur = auteur;
+    public void setAuthor(String author) {
+        this.author = author;
     }
 
-    public boolean isDisponible() {
-        return disponible;
+    public boolean isAvailable() {
+        return available;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
+    public List<Loan> getLoans() {
+        return loans;
+    }
+
+    public void setLoans(List<Loan> loans) {
+        this.loans = loans;
     }
 }

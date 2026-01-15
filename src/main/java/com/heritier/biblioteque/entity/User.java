@@ -1,33 +1,32 @@
 package com.heritier.biblioteque.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.hibernate.validator.constraints.UniqueElements;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class Utilisateur {
+public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotBlank
     @Size(max = 255)
     @Column(nullable = false, length = 255)
-    private String nom;
+    private String name;
 
     @NotBlank
     @Column(unique = true, nullable = false)
     @Email(message = "Format email invalide !!")
     private String email;
 
-    @OneToMany(mappedBy = "utilisateur")
-    private List<Emprunt> emprunts = new ArrayList<>();
+    @OneToMany(mappedBy = "user")
+    @JsonIgnore
+    private List<Loan> loans = new ArrayList<>();
 
     public void setId(Long id) {
         this.id = id;
@@ -37,12 +36,12 @@ public class Utilisateur {
         return id;
     }
 
-    public String getNom() {
-        return nom;
+    public String getName() {
+        return name;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getEmail() {
@@ -53,11 +52,11 @@ public class Utilisateur {
         this.email = email;
     }
 
-    public List<Emprunt> getEmprunts() {
-        return emprunts;
+    public List<Loan> getLoans() {
+        return loans;
     }
 
-    public void setEmprunts(List<Emprunt> emprunts) {
-        this.emprunts = emprunts;
+    public void setLoans(List<Loan> loans) {
+        this.loans = loans;
     }
 }

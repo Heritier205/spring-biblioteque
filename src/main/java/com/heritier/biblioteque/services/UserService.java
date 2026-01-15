@@ -1,56 +1,57 @@
 package com.heritier.biblioteque.services;
 
-import com.heritier.biblioteque.entity.Emprunt;
-import com.heritier.biblioteque.entity.Utilisateur;
-import com.heritier.biblioteque.repository.UtilisateurRepository;
+import com.heritier.biblioteque.entity.Loan;
+import com.heritier.biblioteque.entity.User;
+import com.heritier.biblioteque.repository.UserRepository;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
 
 @Service
-public class UtilisateurService {
-    private final UtilisateurRepository utilisateurRepository;
-        public UtilisateurService(UtilisateurRepository utilisateurRepository){
-            this.utilisateurRepository = utilisateurRepository;
+public class UserService {
+    private final UserRepository userRepository;
+        public UserService(UserRepository userRepository){
+            this.userRepository = userRepository;
         }
 //    Ajouter utilisateur
-    public Utilisateur ajouterUtilisateur(Utilisateur user){
-            return utilisateurRepository.save(user);
+    public void addUser(User user){
+        userRepository.save(user);
     }
 //    Recuperer tous les utilisateurs
-    public List<Utilisateur> recupererTouUtilisateur(){
-            return utilisateurRepository.findAll();
+    public List<User> getAllUser(){
+            return userRepository.findAll();
     }
 //    Recuperation par Id
-    public Utilisateur recupererUtilisateurParId(long id){
-            return utilisateurRepository.findById(id).orElseThrow(()-> new RuntimeException("Utilisateur non trouvé"));
+    public User getUserByID(long id){
+            return userRepository.findById(id).orElseThrow(()-> new RuntimeException("Utilisateur non trouvé"));
     }
 //    Supprimer Utilisateur
-    void supprimerUtilisateur(long id){
-        Utilisateur utilisateur = recupererUtilisateurParId(id);
-        if (!empruntEnCours(utilisateur)){
-            utilisateurRepository.deleteById(id);
+    public void dropUser(long id){
+        User user = getUserByID(id);
+        if (!loanInProgress(user)){
+            userRepository.deleteById(id);
         }else{
             throw new RuntimeException("L'utilisateur a un emprunt non rendu");
         }
     }
 
 //    Modifier partiellement un  Utilisateur
-    public Utilisateur modifierUtilisateur(long id, Map<String, Object> updates){
-            Utilisateur utilisateur = recupererUtilisateurParId(id);
-            if (updates.containsKey("nom")){
-                utilisateur.setNom(updates.get("nom"));
+    public void alterUser(long id, @NonNull Map<String, Object> updates){
+            User user = getUserByID(id);
+            if (updates.containsKey("name")){
+                user.setName((String) updates.get("name"));
             }
             if (updates.containsKey("Email")){
-                utilisateur.setEmail(updates.get("Email"));
+                user.setEmail((String) updates.get("Email"));
             }
-            return utilisateurRepository.save(utilisateur);
+        userRepository.save(user);
     }
 //    Emprunt en cours
-    boolean empruntEnCours(Utilisateur utilisateur){
-            return utilisateur.getEmprunts().stream()
-                    .anyMatch(Emprunt::isEnCours);
+    boolean loanInProgress(@NonNull User user){
+            return user.getLoans().stream()
+                    .anyMatch(Loan::isInProgress);
     }
 
 }

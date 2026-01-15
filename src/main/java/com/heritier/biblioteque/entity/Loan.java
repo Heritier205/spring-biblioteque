@@ -1,32 +1,30 @@
 package com.heritier.biblioteque.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
 @Entity
-public class Emprunt {
+public class Loan {
     @Id
+    @GeneratedValue(strategy =  GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
-    private LocalDate dateEmprunt = LocalDate.now();
+    private LocalDate loanDate = LocalDate.now();
 
     @Column
-    private LocalDate dateRetour = LocalDate.now();
+    private LocalDate returnDate;
 
     @ManyToOne
-    @JoinColumn(name = "livre_id", nullable = false)
-    private Livre livre;
+    @JoinColumn(name = "book_id", nullable = false)
+    private Book book;
 
     @ManyToOne
-    @JoinColumn(name = "utilisateur_id" , nullable = false)
-    private Utilisateur utilisateur;
+    @JoinColumn(name = "user_id" , nullable = false)
+    private User user;
 
-    private boolean enCours = true;
+    private boolean inProgress = true;
 
 
     public void setId(Long id) {
@@ -37,43 +35,43 @@ public class Emprunt {
         return id;
     }
 
-    public boolean isEnCours() {
-        return enCours;
+    public boolean isInProgress() {
+        return inProgress;
     }
 
-    public void setEnCours(boolean enCours) {
-        this.enCours = enCours;
+    public void setInProgress(boolean enCours) {
+        this.inProgress = enCours;
     }
 
-    public Utilisateur getUtilisateur() {
-        return utilisateur;
+    public User getUser() {
+        return user;
     }
 
-    public void setUtilisateur(Utilisateur utilisateur) {
-        this.utilisateur = utilisateur;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public Livre getLivre() {
-        return livre;
+    public Book getBook() {
+        return book;
     }
 
-    public void setLivre(Livre livre) {
-        this.livre = livre;
+    public void setBook(Book book) {
+        this.book = book;
     }
 
-    public LocalDate getDateRetour() {
-        return dateRetour;
+    public LocalDate getReturnDate() {
+        return returnDate;
     }
 
-    public void setDateRetour(LocalDate dateRetour) {
-        this.dateRetour = dateRetour;
+    public void setReturnDate(LocalDate returnDate) {
+        this.returnDate = returnDate;
     }
 
-    public LocalDate getDateEmprunt() {
-        return dateEmprunt;
+    public LocalDate getLoanDate() {
+        return loanDate;
     }
 
-    public void setDateEmprunt(LocalDate dateEmprunt) {
-        this.dateEmprunt = dateEmprunt;
+    public void setLoanDate(LocalDate loanDate) {
+        this.loanDate = loanDate;
     }
 }
